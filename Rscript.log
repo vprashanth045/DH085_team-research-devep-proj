@@ -1,0 +1,285 @@
+HOUSE PRICE STATISTICAL ANALYSIS
+================================
+
+DATASET INSPECTION
+
+Dataset: house.csv 
+Rows: 4308 
+Columns: 7 
+
+[1] "bedroom_count"   "net_sqm"         "center_distance" "metro_distance"  "floor"           "age"            
+[7] "price"          
+'data.frame':	4308 obs. of  7 variables:
+ $ bedroom_count  : int  1 1 1 1 1 1 1 1 1 1 ...
+ $ net_sqm        : num  26.2 34.9 37 17.4 52.6 ...
+ $ center_distance: num  1286.7 1855.2 692.1 1399.5 84.7 ...
+ $ metro_distance : num  204 187 111 238 101 ...
+ $ floor          : int  22 8 24 1 20 6 21 14 12 23 ...
+ $ age            : int  67 30 24 66 3 23 0 12 18 80 ...
+ $ price          : num  96005 92474 98113 92118 98977 ...
+   bedroom_count  net_sqm center_distance metro_distance floor age    price
+1              1 26.18410         1286.68       204.0038    22  67 96004.80
+2              1 34.86690         1855.25       186.9804     8  30 92473.72
+3              1 36.98071          692.09       111.2250    24  24 98112.52
+4              1 17.44572         1399.49       237.9988     1  66 92118.33
+5              1 52.58765           84.65       100.9964    20   3 98976.65
+6              1 22.42558         1901.10       218.6034     6  23 91491.71
+7              1 33.03390         1833.94       159.8937    21   0 93381.41
+8              1 27.88348         1384.89       145.1700    14  12 93503.28
+9              1 69.76510          640.89       130.3938    12  18 98708.32
+10             1 37.79625         1754.86       195.9893    23  80 90417.78
+ bedroom_count       net_sqm       center_distance  metro_distance        floor             age            price       
+ Min.   : 1.000   Min.   : 10.24   Min.   :  11.8   Min.   :  1.245   Min.   : 1.000   Min.   : 0.00   Min.   : 86114  
+ 1st Qu.: 2.000   1st Qu.: 52.24   1st Qu.: 635.9   1st Qu.: 56.157   1st Qu.: 2.000   1st Qu.:25.00   1st Qu.: 92934  
+ Median : 3.000   Median : 91.83   Median :1143.1   Median :101.388   Median : 8.000   Median :48.00   Median : 95338  
+ Mean   : 3.733   Mean   :118.94   Mean   :1090.5   Mean   :105.665   Mean   : 9.397   Mean   :48.58   Mean   : 95701  
+ 3rd Qu.: 5.000   3rd Qu.:150.99   3rd Qu.:1554.3   3rd Qu.:148.481   3rd Qu.:16.000   3rd Qu.:72.00   3rd Qu.: 97981  
+ Max.   :17.000   Max.   :750.97   Max.   :1999.8   Max.   :330.275   Max.   :24.000   Max.   :97.00   Max.   :118135  
+
+DATA QUALITY
+
+         Variable Data_Type Missing_Values Unique_Values Non_Finite_Values
+1   bedroom_count   integer              0            15                 0
+2         net_sqm   numeric              0          4308                 0
+3 center_distance   numeric              0          4247                 0
+4  metro_distance   numeric              0          4307                 0
+5           floor   integer              0            24                 0
+6             age   integer              0            98                 0
+7           price   numeric              0          4308                 0
+Duplicate rows: 0 
+Missing values: 0 
+
+DATA CLEANING RESULTS
+
+Original records: 4308 
+Cleaned records: 4308 
+Removed records: 0 
+
+DESCRIPTIVE STATISTICS
+
+        Variable Count         Mean     Median          SD        Variance      Minimum          Q1         Q3
+   bedroom_count  4308     3.732823     3.0000    2.476989        6.135472     1.000000     2.00000     5.0000
+         net_sqm  4308   118.941327    91.8282   95.469802     9114.483024    10.244518    52.24066   150.9876
+ center_distance  4308  1090.544301  1143.1350  555.325830   308386.777611    11.800000   635.89750  1554.2800
+  metro_distance  4308   105.665358   101.3880   60.750825     3690.662771     1.245338    56.15690   148.4811
+           floor  4308     9.397168     8.0000    7.517018       56.505560     1.000000     2.00000    16.0000
+             age  4308    48.576834    48.0000   27.621465      762.945337     0.000000    25.00000    72.0000
+           price  4308 95701.196185 95337.7929 3919.823988 15365020.097385 86113.592974 92934.25144 97980.6751
+     Maximum        IQR      Range
+     17.0000    3.00000    16.0000
+    750.9716   98.74693   740.7271
+   1999.8400  918.38250  1988.0400
+    330.2753   92.32417   329.0300
+     24.0000   14.00000    23.0000
+     97.0000   47.00000    97.0000
+ 118134.7712 5046.42366 32021.1782
+
+CORRELATION MATRIX
+
+                bedroom_count net_sqm center_distance metro_distance   floor     age   price
+bedroom_count          1.0000  0.7534         -0.0144         0.0221 -0.5347 -0.0570  0.5524
+net_sqm                0.7534  1.0000         -0.0088         0.0310 -0.4092 -0.0501  0.6820
+center_distance       -0.0144 -0.0088          1.0000         0.5812  0.0228  0.0117 -0.4182
+metro_distance         0.0221  0.0310          0.5812         1.0000  0.0031  0.0118 -0.1464
+floor                 -0.5347 -0.4092          0.0228         0.0031  1.0000  0.0220 -0.1367
+age                   -0.0570 -0.0501          0.0117         0.0118  0.0220  1.0000 -0.2251
+price                  0.5524  0.6820         -0.4182        -0.1464 -0.1367 -0.2251  1.0000
+
+STATISTICAL ASSUMPTION CHECKS
+=============================
+
+Sample size: 4308 
+
+Measurement level
+Property area: Continuous numerical variable
+Property price: Continuous numerical variable
+
+Linearity
+Inspect the scatter plot for a linear pattern.
+
+Independence
+Independence cannot be established from the CSV alone.
+The sampling method must be considered.
+
+Distribution statistics
+Area skewness: 1.817929 
+Price skewness: 0.6897831 
+
+Area normality test
+
+	Shapiro-Wilk normality test
+
+data:  x
+W = 0.82776, p-value < 0.00000000000000022
+
+
+Price normality test
+
+	Shapiro-Wilk normality test
+
+data:  x
+W = 0.9748, p-value < 0.00000000000000022
+
+
+Potential outliers
+Area outliers: 260 
+Price outliers: 73 
+Area outlier percentage: 6.04 %
+Price outlier percentage: 1.69 %
+
+Outlier treatment
+Valid observations are retained.
+IQR outlier flags alone do not establish errors.
+
+Normality interpretation
+At least one variable departs from normality.
+Marginal normality does not establish bivariate normality.
+Large samples make Shapiro-Wilk sensitive to departures.
+Pearson inference requires cautious interpretation.
+
+PEARSON CORRELATION HYPOTHESIS TEST
+==================================
+
+Research question:
+Is there a statistically significant linear relationship between residential property area and property price?
+
+H0: Population Pearson correlation equals zero.
+H1: Population Pearson correlation differs from zero.
+
+Significance level: 0.05 
+Confidence level: 95%
+Sample size: 4308 
+
+
+	Pearson's product-moment correlation
+
+data:  area and price
+t = 61.19, df = 4306, p-value < 0.00000000000000022
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ 0.6656813 0.6976416
+sample estimates:
+      cor 
+0.6819869 
+
+
+Correlation coefficient: 0.6819869 
+Test statistic: 61.18983 
+Degrees of freedom: 4306 
+P-value: < 0.00000000000000022 
+Lower confidence limit: 0.6656813 
+Upper confidence limit: 0.6976416 
+Correlation strength: Strong 
+Correlation direction: Positive 
+Strength labels are descriptive conventions.
+Coefficient of determination: 0.4651061 
+
+Decision: Reject H0 
+
+Conclusion: The conventional Pearson test provides statistically significant evidence of a linear association between residential property area and property price, subject to the statistical assumptions. 
+
+Correlation does not establish causation.
+
+RESEARCH SUMMARY
+================
+
+Dataset: Final House
+Source: https://www.kaggle.com/datasets/rukenmissonnier/final-house
+
+Original observations: 4308 
+Analysed observations: 4308 
+Dataset variables: 7 
+Missing values: 0 
+Duplicate rows: 0 
+
+Property area summary
+Mean: 118.9413 
+Median: 91.8282 
+Standard deviation: 95.4698 
+Minimum: 10.2445 
+Maximum: 750.9716 
+
+Property price summary
+Mean: 95701.2 
+Median: 95337.79 
+Standard deviation: 3919.824 
+Minimum: 86113.59 
+Maximum: 118134.8 
+
+Correlation analysis
+Pearson correlation coefficient: 0.681987 
+Test statistic: 61.18983 
+Degrees of freedom: 4306 
+P-value: < 0.00000000000000022 
+95% confidence interval: 0.665681 to 0.697642 
+Coefficient of determination: 0.465106 
+Percentage of sample price variation accounted for by the simple linear fit: 46.51 %
+Relationship strength: Strong 
+Relationship direction: Positive 
+Hypothesis decision: Reject H0 
+
+Conclusion
+The conventional Pearson test provides statistically significant evidence of a linear association between residential property area and property price, subject to the statistical assumptions. 
+
+Limitations
+Correlation does not demonstrate causation.
+Other property characteristics may influence price.
+Sampling representativeness is not established.
+Currency and geographical coverage require confirmation.
+Potential outliers may influence Pearson correlation.
+Both variables depart from normality.
+Independence cannot be verified from the dataset alone.
+The research question was selected after exploratory analysis.
+Findings should therefore be treated as exploratory.
+A numerical zero p-value represents computational underflow.
+
+Reproducibility
+R version 4.4.2 (2024-10-31)
+Platform: x86_64-apple-darwin20
+Running under: macOS Sequoia 15.0
+
+Matrix products: default
+BLAS:   /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib 
+LAPACK: /Library/Frameworks/R.framework/Versions/4.4-x86_64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.0
+
+locale:
+[1] en_US.UTF-8/en_US.UTF-8/en_US.UTF-8/C/en_US.UTF-8/en_US.UTF-8
+
+time zone: Asia/Kolkata
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+[1] compiler_4.4.2 tools_4.4.2   
+
+OUTPUT VALIDATION
+
+                          File Exists Size_Bytes Status
+     01_Dataset_Inspection.txt   TRUE       2299   PASS
+           02_Data_Quality.csv   TRUE        286   PASS
+ 03_Descriptive_Statistics.csv   TRUE       1030   PASS
+     04_Correlation_Matrix.csv   TRUE        981   PASS
+           05_Scatter_Plot.png   TRUE    1007863   PASS
+         06_Area_Histogram.png   TRUE     248423   PASS
+        07_Price_Histogram.png   TRUE     281168   PASS
+          08_Price_Boxplot.png   TRUE     113000   PASS
+           09_Area_Boxplot.png   TRUE     113798   PASS
+      10_Assumption_Checks.txt   TRUE       1110   PASS
+        11_Hypothesis_Test.txt   TRUE       1252   PASS
+    12_Correlation_Results.csv   TRUE        496   PASS
+       13_Research_Summary.txt   TRUE       2327   PASS
+     14_Cleaned_House_Data.csv   TRUE     282045   PASS
+                   Rscript.log   TRUE       9760   PASS
+
+====================================
+ANALYSIS COMPLETED SUCCESSFULLY
+====================================
+Analysed observations: 4308 
+Pearson correlation: 0.681987 
+P-value: < 0.00000000000000022 
+Hypothesis decision: Reject H0 
+Validated output files: 16 
+All output file checks passed.
+Output directory: /Users/akashchowdary/Desktop/Team Reseach/Madhav team/outputs 
